@@ -6,6 +6,16 @@
   },
   {
     "inputs": [],
+    "name": "NameRequired",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ResourceSetupFailed",
+    "type": "error"
+  },
+  {
+    "inputs": [],
     "name": "SchemaNotFound",
     "type": "error"
   },
@@ -13,70 +23,6 @@
     "inputs": [],
     "name": "SchemaRequired",
     "type": "error"
-  },
-  {
-    "type": "event",
-    "name": "ManifestPublished",
-    "anonymous": false,
-    "inputs": [
-      {
-        "name": "owner",
-        "type": "address",
-        "indexed": true
-      },
-      {
-        "name": "schema_id",
-        "type": "bytes32",
-        "indexed": true
-      },
-      {
-        "name": "name_hash",
-        "type": "bytes32",
-        "indexed": true
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "indexed": false
-      },
-      {
-        "name": "manifest_cid",
-        "type": "string",
-        "indexed": false
-      }
-    ]
-  },
-  {
-    "type": "event",
-    "name": "ManifestUpdated",
-    "anonymous": false,
-    "inputs": [
-      {
-        "name": "owner",
-        "type": "address",
-        "indexed": true
-      },
-      {
-        "name": "schema_id",
-        "type": "bytes32",
-        "indexed": true
-      },
-      {
-        "name": "name_hash",
-        "type": "bytes32",
-        "indexed": true
-      },
-      {
-        "name": "manifest_cid",
-        "type": "string",
-        "indexed": false
-      },
-      {
-        "name": "version",
-        "type": "uint64",
-        "indexed": false
-      }
-    ]
   },
   {
     "inputs": [
@@ -89,9 +35,111 @@
         "internalType": "bytes32",
         "name": "schema_id",
         "type": "bytes32"
+      },
+      {
+        "internalType": "string",
+        "name": "name",
+        "type": "string"
       }
     ],
-    "name": "getManifest",
+    "name": "get",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "schema_id",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "name_hash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getByHash",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "schema_id",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "name_hash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getMerkleRoot",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "schema_id",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "name_hash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getName",
     "outputs": [
       {
         "internalType": "string",
@@ -113,6 +161,11 @@
         "internalType": "bytes32",
         "name": "schema_id",
         "type": "bytes32"
+      },
+      {
+        "internalType": "string",
+        "name": "name",
+        "type": "string"
       }
     ],
     "name": "getVersion",
@@ -135,13 +188,138 @@
       },
       {
         "internalType": "bytes32",
+        "name": "merkle_root",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes32",
         "name": "schema_id",
         "type": "bytes32"
+      },
+      {
+        "internalType": "string",
+        "name": "name",
+        "type": "string"
       }
     ],
-    "name": "publishManifest",
+    "name": "publish",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "schema_id",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "string",
+        "name": "name",
+        "type": "string"
+      }
+    ],
+    "name": "resourceId",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "schema_id",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "name_hash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "merkle_root",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "manifest_cid",
+        "type": "string"
+      }
+    ],
+    "name": "ManifestPublished",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "schema_id",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "name_hash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "merkle_root",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "manifest_cid",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint64",
+        "name": "version",
+        "type": "uint64"
+      }
+    ],
+    "name": "ManifestUpdated",
+    "type": "event"
   }
 ]

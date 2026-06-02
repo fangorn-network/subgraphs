@@ -4,6 +4,7 @@ type ManifestPublished @entity(immutable: true) {
   schemaId: Bytes!
   nameHash: Bytes!
   name: String!
+  merkleRoot: Bytes!
   manifestCid: String!
   blockNumber: BigInt!
   blockTimestamp: BigInt!
@@ -15,11 +16,30 @@ type ManifestUpdated @entity(immutable: true) {
   owner: Bytes!
   schemaId: Bytes!
   nameHash: Bytes!
+  merkleRoot: Bytes!
   manifestCid: String!
   version: BigInt!
   blockNumber: BigInt!
   blockTimestamp: BigInt!
   transactionHash: Bytes!
+}
+
+type ManifestState @entity(immutable: false) {
+  id: ID!
+  owner: Bytes!
+  schemaId: Bytes!
+  nameHash: Bytes!
+  name: String!
+  manifestCid: String!
+  merkleRoot: Bytes!
+  version: Int!
+  updatedAt: BigInt!
+}
+
+type ChunkRecord @entity(immutable: false) {
+  id: ID!
+  manifestState: ManifestState!
+  rawFields: String!
 }
 
 type SchemaRegistered @entity(immutable: true) {
