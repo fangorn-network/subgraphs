@@ -73,27 +73,3 @@ dataSources:
         - event: PriceUpdated(indexed bytes32,address,uint256)
           handler: handlePriceUpdated
       file: ./src/settlement-contract.ts
-
-templates:
-  - kind: file/ipfs
-    name: ManifestJsonTemplate
-    mapping:
-      kind: ipfs/ipfs
-      apiVersion: 0.0.9
-      language: wasm/assemblyscript
-      file: ./src/datasource-contract.ts
-      handler: handleManifestJsonFile
-      entities:
-        - ManifestPublished
-      abis: []
-  - kind: file/ipfs
-    name: ChunkRecordsTemplate
-    mapping:
-      kind: ipfs/ipfs
-      apiVersion: 0.0.9
-      language: wasm/assemblyscript
-      file: ./src/datasource-contract.ts  # ◄ Points to this script file
-      handler: handleChunkRecords         # ◄ Points to this function
-      entities:
-        - ChunkRecord
-      abis: []

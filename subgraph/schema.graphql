@@ -36,12 +36,6 @@ type ManifestState @entity(immutable: false) {
   updatedAt: BigInt!
 }
 
-type ChunkRecord @entity(immutable: false) {
-  id: ID!
-  manifestState: ManifestState!
-  rawFields: String!
-}
-
 type SchemaRegistered @entity(immutable: true) {
   id: Bytes!
   schemaId: Bytes!
