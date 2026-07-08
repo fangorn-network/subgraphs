@@ -1,5 +1,7 @@
+# --- Manifest Event & State Entities ---
+
 type ManifestPublished @entity(immutable: true) {
-  id: Bytes!
+  id: Bytes! # txHash + logIndex
   owner: Bytes!
   schemaId: Bytes!
   nameHash: Bytes!
@@ -25,51 +27,26 @@ type ManifestUpdated @entity(immutable: true) {
 }
 
 type ManifestState @entity(immutable: false) {
-  id: ID!
+  id: ID! # schemaId.toHexString() + "-" + nameHash.toHexString()
   owner: Bytes!
   schemaId: Bytes!
   nameHash: Bytes!
   name: String!
   manifestCid: String!
   merkleRoot: Bytes!
-  version: Int!
+  version: BigInt!
   updatedAt: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
 }
 
-type SchemaRegistered @entity(immutable: true) {
-  id: Bytes!
-  schemaId: Bytes!
-  owner: Bytes!
-  name: String!
-  ipfsCid: String!
-  agentId: String!
-}
+# --- Registry & Publisher Entities (New additions) ---
 
-type SchemaUpdated @entity(immutable: true) {
-  id: Bytes!
-  schemaId: Bytes!
-  newIpfsCid: String!
-  newAgentId: String!
-}
-
-type ResourceCreated @entity(immutable: true) {
-  id: Bytes!
-  resourceId: Bytes!
-  groupId: BigInt!
-  owner: Bytes!
-  price: BigInt!
-}
-
-type PriceUpdated @entity(immutable: true) {
-  id: Bytes!
-  resourceId: Bytes!
-  owner: Bytes!
-  price: BigInt!
-}
-
-type PricingResource @entity(immutable: false) {
-  id: ID!
-  owner: Bytes!
-  price: BigInt!
-  currency: String!
+type PublisherRegistered @entity(immutable: true) {
+  id: Bytes! # txHash + logIndex
+  publisher: Bytes!
+  bucket: Bytes!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
 }
