@@ -1,4 +1,9 @@
 {
   "extends": "@graphprotocol/graph-ts/types/tsconfig.base.json",
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+    "lib": ["es2015"],
+    "noLib": false
+  },
   "include": ["src", "tests"]
 }

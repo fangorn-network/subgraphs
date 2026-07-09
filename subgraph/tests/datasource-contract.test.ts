@@ -9,7 +9,7 @@ import {
 import { Address, Bytes, BigInt } from "@graphprotocol/graph-ts"
 import { ManifestPublished } from "../generated/schema"
 import { ManifestPublished as ManifestPublishedEvent } from "../generated/DatasourceContract/DatasourceContract"
-import { handleManifestPublished } from "../src/datasource-contract"
+import { handleManifestPublished } from "../src/bucket"
 import { createManifestPublishedEvent } from "./datasource-contract-utils"
 
 // Tests structure (matchstick-as >=0.5.0)
